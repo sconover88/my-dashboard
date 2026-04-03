@@ -1,0 +1,98 @@
+[
+  {
+    "month": "Jan",
+    "year": 2025,
+    "revenue": 42150.83,
+    "visitors": 12840,
+    "conversions": 2.8,
+    "orders": 359
+  },
+  {
+    "month": "Feb",
+    "year": 2025,
+    "revenue": 39875.21,
+    "visitors": 11920,
+    "conversions": 3.1,
+    "orders": 370
+  },
+  {
+    "month": "Mar",
+    "year": 2025,
+    "revenue": 45690.47,
+    "visitors": 14230,
+    "conversions": 3.4,
+    "orders": 484
+  },
+  {
+    "month": "Apr",
+    "year": 2025,
+    "revenue": 48320.15,
+    "visitors": 15870,
+    "conversions": 2.9,
+    "orders": 460
+  },
+  {
+    "month": "May",
+    "year": 2025,
+    "revenue": 52410.62,
+    "visitors": 18940,
+    "conversions": 3.2,
+    "orders": 606
+  },
+  {
+    "month": "Jun",
+    "year": 2025,
+    "revenue": 58970.34,
+    "visitors": 22150,
+    "conversions": 3.7,
+    "orders": 819
+  },
+  {
+    "month": "Jul",
+    "year": 2025,
+    "revenue": 63240.89,
+    "visitors": 24610,
+    "conversions": 3.5,
+    "orders": 861
+  },
+  {
+    "month": "Aug",
+    "year": 2025,
+    "revenue": 61580.13,
+    "visitors": 23480,
+    "conversions": 3.3,
+    "orders": 775
+  },
+  {
+    "month": "Sep",
+    "year": 2025,
+    "revenue": 55340.77,
+    "visitors": 19720,
+    "conversions": 3.0,
+    "orders": 592
+  },
+  {
+    "month": "Oct",
+    "year": 2025,
+    "revenue": 58910.45,
+    "visitors": 18350,
+    "conversions": 4.1,
+    "orders": 752
+  },
+  {
+    "month": "Nov",
+    "year": 2025,
+    "revenue": 71480.92,
+    "visitors": 21060,
+    "conversions": 4.6,
+    "orders": 969
+  },
+  {
+    "month": "Dec",
+    "year": 2025,
+    "revenue": 78230.56,
+    "visitors": 19870,
+    "conversions": 4.2,
+    "orders": 835
+  }
+]
