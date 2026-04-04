@@ -5,7 +5,16 @@
     "revenue": 42150.83,
     "visitors": 12840,
     "conversions": 2.8,
-    "orders": 359
+    "orders": 359,
+    "shipmentVolume": 1245,
+    "onTimeDeliveryRate": 91.3,
+    "regionalPerformance": {
+      "northeast": 328,
+      "southeast": 287,
+      "midwest": 241,
+      "west": 389
+    },
+    "openExceptions": 47
   },
   {
     "month": "Feb",
@@ -13,7 +22,16 @@
     "revenue": 39875.21,
     "visitors": 11920,
     "conversions": 3.1,
-    "orders": 370
+    "orders": 370,
+    "shipmentVolume": 1180,
+    "onTimeDeliveryRate": 89.7,
+    "regionalPerformance": {
+      "northeast": 302,
+      "southeast": 271,
+      "midwest": 228,
+      "west": 379
+    },
+    "openExceptions": 62
   },
   {
     "month": "Mar",
@@ -21,7 +39,16 @@
     "revenue": 45690.47,
     "visitors": 14230,
     "conversions": 3.4,
-    "orders": 484
+    "orders": 484,
+    "shipmentVolume": 1520,
+    "onTimeDeliveryRate": 92.1,
+    "regionalPerformance": {
+      "northeast": 401,
+      "southeast": 344,
+      "midwest": 298,
+      "west": 477
+    },
+    "openExceptions": 38
   },
   {
     "month": "Apr",
@@ -29,7 +56,16 @@
     "revenue": 48320.15,
     "visitors": 15870,
     "conversions": 2.9,
-    "orders": 460
+    "orders": 460,
+    "shipmentVolume": 1635,
+    "onTimeDeliveryRate": 93.4,
+    "regionalPerformance": {
+      "northeast": 438,
+      "southeast": 372,
+      "midwest": 310,
+      "west": 515
+    },
+    "openExceptions": 31
   },
   {
     "month": "May",
@@ -37,7 +73,16 @@
     "revenue": 52410.62,
     "visitors": 18940,
     "conversions": 3.2,
-    "orders": 606
+    "orders": 606,
+    "shipmentVolume": 1890,
+    "onTimeDeliveryRate": 94.2,
+    "regionalPerformance": {
+      "northeast": 487,
+      "southeast": 445,
+      "midwest": 362,
+      "west": 596
+    },
+    "openExceptions": 28
   },
   {
     "month": "Jun",
@@ -45,7 +90,16 @@
     "revenue": 58970.34,
     "visitors": 22150,
     "conversions": 3.7,
-    "orders": 819
+    "orders": 819,
+    "shipmentVolume": 2310,
+    "onTimeDeliveryRate": 92.8,
+    "regionalPerformance": {
+      "northeast": 578,
+      "southeast": 551,
+      "midwest": 439,
+      "west": 742
+    },
+    "openExceptions": 52
   },
   {
     "month": "Jul",
@@ -53,7 +107,16 @@
     "revenue": 63240.89,
     "visitors": 24610,
     "conversions": 3.5,
-    "orders": 861
+    "orders": 861,
+    "shipmentVolume": 2480,
+    "onTimeDeliveryRate": 91.5,
+    "regionalPerformance": {
+      "northeast": 614,
+      "southeast": 598,
+      "midwest": 471,
+      "west": 797
+    },
+    "openExceptions": 67
   },
   {
     "month": "Aug",
@@ -61,7 +124,16 @@
     "revenue": 61580.13,
     "visitors": 23480,
     "conversions": 3.3,
-    "orders": 775
+    "orders": 775,
+    "shipmentVolume": 2350,
+    "onTimeDeliveryRate": 90.9,
+    "regionalPerformance": {
+      "northeast": 582,
+      "southeast": 564,
+      "midwest": 448,
+      "west": 756
+    },
+    "openExceptions": 73
   },
   {
     "month": "Sep",
@@ -69,7 +141,16 @@
     "revenue": 55340.77,
     "visitors": 19720,
     "conversions": 3.0,
-    "orders": 592
+    "orders": 592,
+    "shipmentVolume": 1940,
+    "onTimeDeliveryRate": 93.1,
+    "regionalPerformance": {
+      "northeast": 498,
+      "southeast": 452,
+      "midwest": 371,
+      "west": 619
+    },
+    "openExceptions": 41
   },
   {
     "month": "Oct",
@@ -77,7 +158,16 @@
     "revenue": 58910.45,
     "visitors": 18350,
     "conversions": 4.1,
-    "orders": 752
+    "orders": 752,
+    "shipmentVolume": 2180,
+    "onTimeDeliveryRate": 94.6,
+    "regionalPerformance": {
+      "northeast": 556,
+      "southeast": 508,
+      "midwest": 421,
+      "west": 695
+    },
+    "openExceptions": 29
   },
   {
     "month": "Nov",
@@ -85,7 +175,16 @@
     "revenue": 71480.92,
     "visitors": 21060,
     "conversions": 4.6,
-    "orders": 969
+    "orders": 969,
+    "shipmentVolume": 2870,
+    "onTimeDeliveryRate": 88.4,
+    "regionalPerformance": {
+      "northeast": 724,
+      "southeast": 672,
+      "midwest": 548,
+      "west": 926
+    },
+    "openExceptions": 98
   },
   {
     "month": "Dec",
@@ -93,6 +192,15 @@
     "revenue": 78230.56,
     "visitors": 19870,
     "conversions": 4.2,
-    "orders": 835
+    "orders": 835,
+    "shipmentVolume": 2690,
+    "onTimeDeliveryRate": 87.2,
+    "regionalPerformance": {
+      "northeast": 681,
+      "southeast": 628,
+      "midwest": 510,
+      "west": 871
+    },
+    "openExceptions": 112
   }
 ]

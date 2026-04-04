@@ -13,6 +13,7 @@ import {
   Legend,
 } from 'chart.js'
 import metricsData from '../data/metrics.json'
+import MetricCard from '../components/MetricCard.vue'
 
 ChartJS.register(
   CategoryScale,
@@ -32,6 +33,15 @@ interface MonthData {
   visitors: number
   conversions: number
   orders: number
+  shipmentVolume: number
+  onTimeDeliveryRate: number
+  regionalPerformance: {
+    northeast: number
+    southeast: number
+    midwest: number
+    west: number
+  }
+  openExceptions: number
 }
 
 const data: MonthData[] = metricsData as MonthData[]
@@ -94,6 +104,8 @@ function formatNumber(value: number): string {
 const primaryColor = '#7C4DFF'
 const secondaryColor = '#448AFF'
 const accentColor = '#69F0AE'
+const warningColor = '#FFD740'
+const errorColor = '#FF5252'
 
 // Chart options shared
 const chartFont = { family: "'Roboto', sans-serif", size: 12 }
@@ -266,6 +278,198 @@ const conversionsChartOptions = {
     },
   },
 }
+
+// Shipment volume line chart
+const shipmentChartData = computed(() => {
+  const labels = data.map((d) => d.month)
+  const values = data.map((d) => d.shipmentVolume)
+  const pointBg = data.map((_, i) => {
+    if (selectedMonth.value === 'All') return warningColor
+    return i === selectedIndex.value ? warningColor : 'transparent'
+  })
+  const pointRadius = data.map((_, i) => {
+    if (selectedMonth.value === 'All') return 4
+    return i === selectedIndex.value ? 6 : 0
+  })
+  return {
+    labels,
+    datasets: [
+      {
+        label: 'Shipment Volume',
+        data: values,
+        borderColor: warningColor,
+        backgroundColor: 'rgba(255,215,64,0.08)',
+        pointBackgroundColor: pointBg,
+        pointRadius,
+        tension: 0.3,
+        fill: false,
+        borderWidth: 2,
+      },
+    ],
+  }
+})
+
+const shipmentChartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      callbacks: {
+        label: (ctx: any) =>
+          `Shipments: ${new Intl.NumberFormat('en-US').format(ctx.parsed.y)}`,
+      },
+    },
+  },
+  scales: {
+    x: {
+      grid: { display: false },
+      ticks: { color: tickColor, font: chartFont },
+    },
+    y: {
+      grid: { color: gridColor },
+      ticks: {
+        color: tickColor,
+        font: chartFont,
+        callback: (value: any) => `${(value / 1000).toFixed(1)}k`,
+      },
+    },
+  },
+}
+
+// On-time delivery bar chart
+const deliveryChartData = computed(() => {
+  const labels = data.map((d) => d.month)
+  const values = data.map((d) => d.onTimeDeliveryRate)
+  const bgColors = data.map((_, i) => {
+    if (selectedMonth.value === 'All') return accentColor
+    return i === selectedIndex.value ? accentColor : 'rgba(105,240,174,0.15)'
+  })
+  return {
+    labels,
+    datasets: [
+      {
+        label: 'On-Time Delivery',
+        data: values,
+        backgroundColor: bgColors,
+        borderRadius: 4,
+        borderSkipped: false as const,
+      },
+    ],
+  }
+})
+
+const deliveryChartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      callbacks: {
+        label: (ctx: any) => `On-Time: ${ctx.parsed.y}%`,
+      },
+    },
+  },
+  scales: {
+    x: {
+      grid: { display: false },
+      ticks: { color: tickColor, font: chartFont },
+    },
+    y: {
+      grid: { color: gridColor },
+      ticks: {
+        color: tickColor,
+        font: chartFont,
+        callback: (value: any) => `${value}%`,
+      },
+      min: 80,
+      max: 100,
+    },
+  },
+}
+
+// Open exceptions line chart
+const exceptionsChartData = computed(() => {
+  const labels = data.map((d) => d.month)
+  const values = data.map((d) => d.openExceptions)
+  const pointBg = data.map((_, i) => {
+    if (selectedMonth.value === 'All') return errorColor
+    return i === selectedIndex.value ? errorColor : 'transparent'
+  })
+  const pointRadius = data.map((_, i) => {
+    if (selectedMonth.value === 'All') return 4
+    return i === selectedIndex.value ? 6 : 0
+  })
+  return {
+    labels,
+    datasets: [
+      {
+        label: 'Open Exceptions',
+        data: values,
+        borderColor: errorColor,
+        backgroundColor: 'rgba(255,82,82,0.08)',
+        pointBackgroundColor: pointBg,
+        pointRadius,
+        tension: 0.3,
+        fill: false,
+        borderWidth: 2,
+      },
+    ],
+  }
+})
+
+const exceptionsChartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      callbacks: {
+        label: (ctx: any) => `Exceptions: ${ctx.parsed.y}`,
+      },
+    },
+  },
+  scales: {
+    x: {
+      grid: { display: false },
+      ticks: { color: tickColor, font: chartFont },
+    },
+    y: {
+      grid: { color: gridColor },
+      ticks: {
+        color: tickColor,
+        font: chartFont,
+      },
+    },
+  },
+}
+
+// Regional performance data
+const regions = ['northeast', 'southeast', 'midwest', 'west'] as const
+const regionLabels: Record<string, string> = {
+  northeast: 'Northeast',
+  southeast: 'Southeast',
+  midwest: 'Midwest',
+  west: 'West',
+}
+const regionColors: Record<string, string> = {
+  northeast: primaryColor,
+  southeast: secondaryColor,
+  midwest: warningColor,
+  west: accentColor,
+}
+
+const regionalTotals = computed(() => {
+  const totals: Record<string, number> = { northeast: 0, southeast: 0, midwest: 0, west: 0 }
+  for (const d of filteredData.value) {
+    for (const r of regions) {
+      totals[r] += d.regionalPerformance[r]
+    }
+  }
+  return totals
+})
+
+const regionalMax = computed(() => Math.max(...Object.values(regionalTotals.value)))
 </script>
 
 <template>
@@ -293,75 +497,19 @@ const conversionsChartOptions = {
       <!-- Summary Cards -->
       <v-row class="mb-2">
         <v-col cols="12" sm="6" lg="3">
-          <v-card variant="tonal" rounded="lg" class="pa-4">
-            <div class="text-caption text-medium-emphasis mb-1">Revenue</div>
-            <div class="text-h5 font-weight-bold">{{ formatCurrency(totalRevenue) }}</div>
-            <div v-if="revenueChange !== null" class="text-caption mt-1">
-              <v-icon
-                :icon="revenueChange >= 0 ? 'mdi-arrow-up' : 'mdi-arrow-down'"
-                :color="revenueChange >= 0 ? 'success' : 'error'"
-                size="small"
-              />
-              <span :class="revenueChange >= 0 ? 'text-success' : 'text-error'">
-                {{ Math.abs(revenueChange).toFixed(1) }}%
-              </span>
-              <span class="text-medium-emphasis"> vs prev month</span>
-            </div>
-          </v-card>
+          <MetricCard label="Revenue" :value="formatCurrency(totalRevenue)" :change="revenueChange" />
         </v-col>
 
         <v-col cols="12" sm="6" lg="3">
-          <v-card variant="tonal" rounded="lg" class="pa-4">
-            <div class="text-caption text-medium-emphasis mb-1">Visitors</div>
-            <div class="text-h5 font-weight-bold">{{ formatNumber(totalVisitors) }}</div>
-            <div v-if="visitorsChange !== null" class="text-caption mt-1">
-              <v-icon
-                :icon="visitorsChange >= 0 ? 'mdi-arrow-up' : 'mdi-arrow-down'"
-                :color="visitorsChange >= 0 ? 'success' : 'error'"
-                size="small"
-              />
-              <span :class="visitorsChange >= 0 ? 'text-success' : 'text-error'">
-                {{ Math.abs(visitorsChange).toFixed(1) }}%
-              </span>
-              <span class="text-medium-emphasis"> vs prev month</span>
-            </div>
-          </v-card>
+          <MetricCard label="Visitors" :value="formatNumber(totalVisitors)" :change="visitorsChange" />
         </v-col>
 
         <v-col cols="12" sm="6" lg="3">
-          <v-card variant="tonal" rounded="lg" class="pa-4">
-            <div class="text-caption text-medium-emphasis mb-1">Conversions</div>
-            <div class="text-h5 font-weight-bold">{{ avgConversions.toFixed(1) }}%</div>
-            <div v-if="conversionsChange !== null" class="text-caption mt-1">
-              <v-icon
-                :icon="conversionsChange >= 0 ? 'mdi-arrow-up' : 'mdi-arrow-down'"
-                :color="conversionsChange >= 0 ? 'success' : 'error'"
-                size="small"
-              />
-              <span :class="conversionsChange >= 0 ? 'text-success' : 'text-error'">
-                {{ Math.abs(conversionsChange).toFixed(1) }}%
-              </span>
-              <span class="text-medium-emphasis"> vs prev month</span>
-            </div>
-          </v-card>
+          <MetricCard label="Conversions" :value="`${avgConversions.toFixed(1)}%`" :change="conversionsChange" />
         </v-col>
 
         <v-col cols="12" sm="6" lg="3">
-          <v-card variant="tonal" rounded="lg" class="pa-4">
-            <div class="text-caption text-medium-emphasis mb-1">Orders</div>
-            <div class="text-h5 font-weight-bold">{{ formatNumber(totalOrders) }}</div>
-            <div v-if="ordersChange !== null" class="text-caption mt-1">
-              <v-icon
-                :icon="ordersChange >= 0 ? 'mdi-arrow-up' : 'mdi-arrow-down'"
-                :color="ordersChange >= 0 ? 'success' : 'error'"
-                size="small"
-              />
-              <span :class="ordersChange >= 0 ? 'text-success' : 'text-error'">
-                {{ Math.abs(ordersChange).toFixed(1) }}%
-              </span>
-              <span class="text-medium-emphasis"> vs prev month</span>
-            </div>
-          </v-card>
+          <MetricCard label="Orders" :value="formatNumber(totalOrders)" :change="ordersChange" />
         </v-col>
       </v-row>
 
@@ -387,13 +535,79 @@ const conversionsChartOptions = {
       </v-row>
 
       <!-- Full-width Conversions Area Chart -->
-      <v-row>
+      <v-row class="mb-2">
         <v-col cols="12">
           <v-card variant="tonal" rounded="lg" class="pa-4">
             <div class="text-subtitle-2 text-medium-emphasis mb-3">Conversion Rate Trend</div>
             <div style="height: 260px">
               <Line :data="conversionsChartData" :options="conversionsChartOptions" />
             </div>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <!-- Shipment Volume / On-Time Delivery / Open Exceptions -->
+      <v-row class="mb-2">
+        <v-col cols="12" md="4">
+          <v-card variant="tonal" rounded="lg" class="pa-4">
+            <div class="text-subtitle-2 text-medium-emphasis mb-3">Shipment Volume</div>
+            <div style="height: 260px">
+              <Line :data="shipmentChartData" :options="shipmentChartOptions" />
+            </div>
+          </v-card>
+        </v-col>
+
+        <v-col cols="12" md="4">
+          <v-card variant="tonal" rounded="lg" class="pa-4">
+            <div class="text-subtitle-2 text-medium-emphasis mb-3">On-Time Delivery Rate</div>
+            <div style="height: 260px">
+              <Bar :data="deliveryChartData" :options="deliveryChartOptions" />
+            </div>
+          </v-card>
+        </v-col>
+
+        <v-col cols="12" md="4">
+          <v-card variant="tonal" rounded="lg" class="pa-4">
+            <div class="text-subtitle-2 text-medium-emphasis mb-3">Open Exceptions</div>
+            <div style="height: 260px">
+              <Line :data="exceptionsChartData" :options="exceptionsChartOptions" />
+            </div>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <!-- Regional Performance -->
+      <v-row>
+        <v-col cols="12">
+          <v-card variant="tonal" rounded="lg" class="pa-4">
+            <div class="text-subtitle-2 text-medium-emphasis mb-3">Regional Performance</div>
+            <v-row>
+              <v-col
+                v-for="region in regions"
+                :key="region"
+                cols="12"
+                sm="6"
+                md="3"
+              >
+                <div class="text-center">
+                  <v-icon
+                    icon="mdi-map-marker"
+                    :color="regionColors[region]"
+                    size="32"
+                    class="mb-1"
+                  />
+                  <div class="text-caption text-medium-emphasis">{{ regionLabels[region] }}</div>
+                  <div class="text-h6 font-weight-bold">{{ formatNumber(regionalTotals[region]) }}</div>
+                  <v-progress-linear
+                    :model-value="regionalMax > 0 ? (regionalTotals[region] / regionalMax) * 100 : 0"
+                    :color="regionColors[region]"
+                    rounded
+                    height="6"
+                    class="mt-2"
+                  />
+                </div>
+              </v-col>
+            </v-row>
           </v-card>
         </v-col>
       </v-row>

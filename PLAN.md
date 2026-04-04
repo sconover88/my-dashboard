@@ -7,7 +7,11 @@ Generate a fake data set as a JSON file (src/data/metrics.json)
 - revenue (dollar amount, trending upward with some variation)
 - visitors (number, seasonal pattern - higher in summer)
 - conversions (percentage, fluctuates between 2-5%)
-orders (number, correlates loosely with visitors)
+- orders (number, correlates loosely with visitors)
+- shipmentVolume (number, scales with order volume, peaks in Nov/Dec)
+- onTimeDeliveryRate (percentage, dips during high-volume months)
+- regionalPerformance (object with northeast, southeast, midwest, west shipment counts)
+- openExceptions (number, inversely correlated with on-time rates)
 
 ## Layout (Vuetify)
 - v-app bar at the top with the dashboard title and a month picker
@@ -18,6 +22,11 @@ Below the cards: a row of 2 charts
 - Left: Bar chart showing monthly revenue
 - Right: Line chart showing visitors over time.
 - Below that: one full-width area chart showing conversions trend.
+- Below the full width area cart: a row of 3 charts
+- Left: line chart showing shipment volume over time
+- Middle: bar chart showing on time delivery rates
+- Right: line chart showing monthly open exceptions
+- Under the 2 charts: one full width map of the US showing regional performance
 - Use v-container, v-row, v-col for responsive grid layout
 
 ## Interactions
