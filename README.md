@@ -1,6 +1,6 @@
 # My Dashboard
 
-A single-page analytics dashboard displaying monthly business metrics for 2025. Built with Vue 3, TypeScript, Vuetify 3, and Chart.js.
+A single-page analytics dashboard for FastForward Logistics Company, displaying monthly business metrics for 2025. Built with Vue 3, TypeScript, Vuetify 3, and Chart.js.
 
 ## Features
 
