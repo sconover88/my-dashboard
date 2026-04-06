@@ -475,8 +475,8 @@ const regionalMax = computed(() => Math.max(...Object.values(regionalTotals.valu
 <template>
   <v-app-bar flat color="surface" elevation="0" class="border-b">
     <v-app-bar-title class="text-h6 font-weight-bold">
-      <v-icon icon="mdi-view-dashboard" class="mr-2" />
-      Dashboard
+      <v-icon icon="mdi-truck-fast" class="mr-2" />
+      FastForward Logistics Dashboard
     </v-app-bar-title>
 
     <template #append>
